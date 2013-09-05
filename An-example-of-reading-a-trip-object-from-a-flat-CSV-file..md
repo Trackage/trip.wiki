@@ -1,4 +1,3 @@
-An example of using data from a flat (csv) file
 
 readArgos is for reading the Argos Service PRV format.
 I've been meaning to write more examples for just flat text files,
@@ -15,13 +14,10 @@ prognum,ptt,nlines,nsensor,satname,class,date,time,latitude,longitude,altitude,t
 
 Then you can read this using basic R:
 
-d <- read.csv("file.csv")
+`d <- read.csv("file.csv")`
 
-## You'll need to extract  the date-times (in principle, trip will handle
-## _any_ numeric date-time  format, but I've not tested it - chron at least
-## is something I should ensure is supported):
 
-d$gmt  <- as.POSIXct(strptime(paste(d$date, d$time), "%Y-%m-%d %H:%M:%S"), tz = "GMT")
+`d$gmt  <- as.POSIXct(strptime(paste(d$date, d$time), "%Y-%m-%d %H:%M:%S"), tz = "GMT")
 range(d$gmt)
 
 ##Now, let's start with the basic sp stuff:
@@ -48,7 +44,7 @@ tr$ok <- speedfilter(tr, max.speed = 90)  ## black-broweds in my case, 90kmh
 grd <- tripGrid(tr[tr$ok, ], dur = 10*60)  ## interpolate between points down to 10 minutes
 image(grd, col = bpy.colors(20))
 summary(grd)  ## it's a SpatialGridDataFrame
-
+`
 
 
 If you have problems:
