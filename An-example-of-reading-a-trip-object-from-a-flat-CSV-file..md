@@ -6,18 +6,21 @@ but not gotten around to it.  The beauty of readArgos is that it does
 
 You have a csv file, let's say it looks like this (I've disguised the names to protect innocents):
 
+```
 prognum,ptt,nlines,nsensor,satname,class,date,time,latitude,longitude,altitude,transfreq
 39484,7838,6,4,M,1,2001-03-23,00:49:09,-42.867,67.373,0,401638430
 39484,7838,9,4,K,0,2001-03-28,20:24:25,-39.991,63.608,0,401638460
 39484,7838,5,4,J,0,2001-03-28,21:04:46,-39.908,64.454,0,401638424
 ...
+```
 
 Then you can read this using basic R:
 
-`d <- read.csv("file.csv")`
+```R
+d <- read.csv("file.csv")
 
 
-`d$gmt  <- as.POSIXct(strptime(paste(d$date, d$time), "%Y-%m-%d %H:%M:%S"), tz = "GMT")
+d$gmt  <- as.POSIXct(strptime(paste(d$date, d$time), "%Y-%m-%d %H:%M:%S"), tz = "GMT")
 range(d$gmt)
 
 ##Now, let's start with the basic sp stuff:
@@ -44,13 +47,13 @@ tr$ok <- speedfilter(tr, max.speed = 90)  ## black-broweds in my case, 90kmh
 grd <- tripGrid(tr[tr$ok, ], dur = 10*60)  ## interpolate between points down to 10 minutes
 image(grd, col = bpy.colors(20))
 summary(grd)  ## it's a SpatialGridDataFrame
-`
+```
 
 
 If you have problems:
 
 
-
+```R
 d <- as.data.frame(d)   ## go back to a standard data.frame first, just in case
 
 ## You might need to remove duplicate rows:
@@ -63,3 +66,4 @@ d <- d[order(d$ptt, d$gmt), ]
 ## And finally, you might have duplicated date-times (but the coordinates etc are different):
 
 d$gmt <- adjust.duplicateTimes(d$gmt, d$ptt)
+```
