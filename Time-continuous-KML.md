@@ -16,5 +16,6 @@ source("https://raw.githubusercontent.com/Trackage/trip/master/inst/misc/write_t
 ## the github version of trip is required
 ##remotes::install_github("Trackage/trip")
 library(trip)
+library(glue)
 write_track_kml(id, lon, lat, utc)
 ```
