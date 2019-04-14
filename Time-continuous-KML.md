@@ -6,7 +6,7 @@ The Github version of trip is required.
 - [x] support elevation and the various altitude modes
 - [x] integrate into trip (or appropriate format-writer)
 
-You need at least vectors of `id`, `lon`gitude, `lat`itude, `utc` (date-time in POSIXct), and can also supply `kml_file` and `name`, but auto-temp file is created. 
+You need at least vectors of `id`, `lon`, `lat`, `utc` (date-time in POSIXct), `z` (optional altitude), and can also supply `kml_file` and `name`, but an auto-temp file is created if these aren't supplied.  
 
 Return value is the KMZ (or KML) file name. 
 
