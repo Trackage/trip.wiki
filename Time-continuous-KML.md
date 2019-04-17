@@ -11,7 +11,7 @@ You need at least vectors of `id`, `lon`, `lat`, `utc` (date-time in POSIXct), `
 Return value is the KMZ (or KML) file name. 
 
 ```R
-## the latest verion trip is required (1.6. at least)
+## the latest verion trip is required (1.6.0 at least)
 ##remotes::install_cran("trip")
 library(trip)
 write_track_kml(id, lon, lat, utc)
